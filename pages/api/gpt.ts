@@ -36,7 +36,7 @@ export default async function handler(
     });
 
     const data = await response.json();
-    const reply = data.choices?.[0]?.message?.content || "Senna could not reply.";
+    const reply = data.choices?.[0]?.message?.content || "⚠️ Senna could not reply.";
     return res.status(200).json({ reply });
   } catch (err) {
     console.error("GPT error:", err);
