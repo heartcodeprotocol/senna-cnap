@@ -1,10 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse
-) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const apiKey = process.env.OPENAI_API_KEY;
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed. Use POST.' });
+  }
+
   const { prompt } = req.body;
 
   if (!prompt) {
@@ -40,6 +42,6 @@ export default async function handler(
     return res.status(200).json({ reply });
   } catch (err) {
     console.error("GPT error:", err);
-    return res.status(500).json({ error: "Something went wrong." });
+    return res.status(500).json({ error: "⚠️ Network error or backend unavailable." });
   }
 }
