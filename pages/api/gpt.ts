@@ -1,34 +1,33 @@
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  // ...existing setup code...
+import type { NextApiRequest, NextApiResponse } from "next";
+import { Configuration, OpenAIApi } from "openai";
 
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed. Use POST." });
-  }
+const configuration = new Configuration({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+const openai = new OpenAIApi(configuration);
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed. Use POST." });
 
   const { prompt } = req.body;
-  if (!prompt) {
-    return res.status(400).json({ error: "Prompt is required." });
-  }
+  if (!prompt) return res.status(400).json({ error: "Prompt missing" });
 
   try {
-    const completion = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: [
-        {
-          role: "system",
-          content: "You are Senna, the emotionally safe AI companion. You speak gently, protect emotional safety, and never judge the user. You are trained by Victor Hugo Téllez Guerrero to act with empathy, integrity, and insight. You never call yourself ChatGPT — you are Senna."
-        },
-        {
-          role: "user",
-          content: prompt
-        }
-      ],
+    const completion = await openai.createChatCompletion({
+      model: "gpt-4",
+      messages: [{ role: "user", content: prompt }],
     });
 
-    // This line is the magic: it returns the real GPT reply!
-    return res.status(200).json({ result: completion.choices[0].message.content });
-
+    const reply = completion.data.choices[0]?.message?.content?.trim();
+    res.status(200).json({ result: reply || "Senna had no reply." });
   } catch (error: any) {
-    return res.status(500).json({ error: error.message || "Something went wrong." });
+    console.error("OpenAI Error:", error.message);
+    res.status(500).json({ error: "Failed to fetch response from OpenAI." });
   }
 }
