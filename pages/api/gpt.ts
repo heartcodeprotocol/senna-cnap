@@ -1,11 +1,3 @@
-{
-  "prompt": "Hola Senna, ¿quién eres?"
-}
-Hoppscotch Desktop Download
-
-
-TypeError: Configuration is not a constructor
-
 import type { NextApiRequest, NextApiResponse } from "next";
 import OpenAI from "openai";
 
@@ -17,7 +9,6 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  // Allow only POST requests
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed. Use POST." });
   }
@@ -29,7 +20,7 @@ export default async function handler(
 
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o", // You can use "gpt-3.5-turbo" if you want
+      model: "gpt-4o",
       messages: [{ role: "user", content: prompt }],
     });
 
