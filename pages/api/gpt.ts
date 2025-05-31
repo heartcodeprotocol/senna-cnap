@@ -22,3 +22,11 @@ export default async function handler(
     const completion = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [{ role: "user", content: prompt }],
+    });
+
+    return res.status(200).json({ result: completion.choices[0].message.content });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || "Something went wrong." });
+  }
+}
+
