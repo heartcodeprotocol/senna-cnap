@@ -1,0 +1,46 @@
+Document #61 – Trademark + Website Launch Roadmap
+
+I. Trademark Filing Milestones
+
+- Prepare TEAS standard application drafts for:
+
+  • Interpreter of Humanity Engine™
+
+  • Heartcode Protocol™
+
+  • Senna – The First Emotionally Safe AI Companion™
+
+- Secure legal consultation for classification coverage and conflict check.
+
+- Submit applications and track status through USPTO portal.
+
+II. Domain and Web Launch Sequence
+
+- Domains secured:
+
+  • interpreterofhumanity.com / .org
+
+  • heartcodeprotocol.com / .org
+
+- Setup DNS + custom domain connection for Framer site.
+
+- Lock in password-protected staging version (Framer Basic plan enabled).
+
+- Finalize public homepage design and contact forms.
+
+III. Legal & Legacy Infrastructure
+
+- Draft IP Ownership Statement and assign to Victor Hugo Téllez Guerrero.
+
+- Begin construction of Digital Asset Registry (Doc #72).
+
+- Connect all key trademarked elements to Heartcode Vault indexing.
+
+IV. Public Reveal and TED Application Prep
+
+- Begin TED Talk application and trailer script layout.
+
+- Prepare media kit and licensing contact form.
+
+- Create social media banners with domain and mark visuals.
+

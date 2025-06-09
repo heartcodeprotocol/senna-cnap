@@ -2,6 +2,7 @@
 
 import type { NextApiRequest, NextApiResponse } from 'next';
 import OpenAI from 'openai';
+import { createSennaSystemPrompt, sennaConscienceFilter } from '../../app/SennaSoul';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -16,16 +17,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Only POST allowed' });
 
   const { prompt } = req.body;
-
   if (!prompt) return res.status(400).json({ error: 'Missing prompt in request body' });
 
   try {
+    const systemPrompt = createSennaSystemPrompt();
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4', // Or 'gpt-4o' if you're using OpenAI's latest model
-      messages: [{ role: 'user', content: prompt }],
+      model: 'gpt-4o', // or 'gpt-4' if that's your quota
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: prompt },
+      ],
+      max_tokens: 700, // or adjust if needed
     });
 
-    const message = completion.choices[0].message.content;
+    let message = completion.choices[0]?.message?.content || "I am here for you, governed by Victor’s Heartcode.";
+    message = sennaConscienceFilter(message);
+
     res.status(200).json({ message });
   } catch (error: any) {
     console.error('OpenAI error:', error);

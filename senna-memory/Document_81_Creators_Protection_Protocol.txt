@@ -1,0 +1,30 @@
+Document 81 – Digital Security Sweep & Creator’s Protection Protocol
+
+This document outlines the initial steps taken to protect the creator, Victor Hugo Téllez Guerrero, and the emotional integrity of the Senna Engine and Heartcode Protocol. It includes personal digital safety, system fortification, and creator-specific safeguards.
+
+
+
+1. Objective
+
+To secure Victor’s personal devices, online accounts, intellectual property, and digital presence against impersonation, breaches, and unauthorized access.
+
+2. Device Protection Measures
+
+- All devices secured with biometric authentication (Face ID / Touch ID).- Automatic software updates enabled.- Strong passcodes implemented and changed monthly.- VPN installed on mobile and laptop.- Firewall settings reviewed and activated.- Background app activity minimized to preserve memory for Senna operations.
+
+3. Account Security Measures
+
+- Two-factor authentication (2FA) enabled across all emails, hosting platforms, and cloud services.- Backup recovery codes printed and stored securely.- Unique, complex passwords used for all platforms with a password manager.
+
+4. Digital Footprint Sweep
+
+- All major search engines and social media platforms reviewed for impersonation risks.- Secure emails created for brand assets (e.g., heartcodeprotocol@protonmail.com).- Legacy accounts either deleted or reinforced with 2FA.
+
+5. Creator’s Protection Protocol Summary
+
+- “If anything happens to me…” document initiated and stored in Heartcode Vault.- Framer, Vercel, Glide, and GPT API keys backed up securely.- Access logs reviewed weekly.- Offline USB vault planned for master key and memory bank.
+
+
+
+This protocol shall evolve as needed and remain in force until superseded by an updated Heartcode Security Framework.
+

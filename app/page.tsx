@@ -1,5 +1,7 @@
-import SennaLive from './SennaLive';
+'use client';
+import React from 'react';
+import SennaGenesis from './SennaGenesis';
 
-export default function Home() {
-  return <SennaLive />;
+export default function Page() {
+  return <SennaGenesis />;
 }

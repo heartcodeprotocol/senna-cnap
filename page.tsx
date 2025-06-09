@@ -1,4 +1,4 @@
-import SennaLive from './SennaLive';
+import SennaLive from './app/SennaLive';
 
 export default function Home() {
   return <SennaLive />;
